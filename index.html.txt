@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rad Medical Technologies PLC</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #0a3d62, #1e90ff);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+}
+.container {
+    width: 90%;
+    margin: auto;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+}
+nav ul li {
+    margin-left: 20px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Logo */
+.logo {
+    height: 50px;
+}
+
+/* Language button */
+.lang-btn {
+    background: white;
+    color: #0a3d62;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Hero */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(10,61,98,0.7), rgba(10,61,98,0.7)),
+    url('https://images.unsplash.com/photo-1580281657527-47b0f1c1b1b0') center/cover;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+.hero img {
+    height: 90px;
+    margin-bottom: 20px;
+}
+
+/* Sections */
+section {
+    padding: 60px 0;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.card {
+    flex: 1;
+    min-width: 250px;
+    background: #f4f8fb;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Products */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+.products-grid img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Contact */
+form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+form input, form textarea {
+    margin: 10px 0;
+    padding: 10px;
+}
+form button {
+    padding: 10px;
+    background: #1e90ff;
+    color: white;
+    border: none;
+}
+
+/* Footer */
+footer {
+    background: #0a3d62;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* WhatsApp */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<img src="logo.png" class="logo">
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<button class="lang-btn" onclick="toggleLanguage()">EN / አማ</button>
+
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<img src="logo.png">
+<h1 id="heroText">Advanced Medical Equipment Solutions</h1>
+<p id="heroSub">Trusted partner for hospitals and clinics in Ethiopia</p>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<h2 class="section-title" id="aboutTitle">About Us</h2>
+<p id="aboutText" style="text-align:center; max-width:700px; margin:auto;">
+Rad Medical Technologies PLC imports and distributes high-quality medical equipment and supplies for hospitals, clinics, and home care providers.
+</p>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<h2 class="section-title" id="servicesTitle">Our Services</h2>
+<div class="cards">
+<div class="card">Medical Equipment Supply</div>
+<div class="card">Medical Consumables</div>
+<div class="card">Technical Support & Maintenance</div>
+</div>
+</div>
+</section>
+
+<section id="products">
+<div class="container">
+<h2 class="section-title">Our Products</h2>
+<div class="products-grid">
+<img src="https://images.unsplash.com/photo-1581091012184-5c2b4c7bfa5a">
+<img src="https://images.unsplash.com/photo-1588776814546-ec7e63c0a5b4">
+<img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b">
+<img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118">
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<h2 class="section-title" id="contactTitle">Inquiry Form</h2>
+
+<form onsubmit="sendWhatsApp(event)">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="text" id="phone" placeholder="Your Phone">
+<textarea id="message" placeholder="Your Request" required></textarea>
+<button type="submit" id="submitBtn">Send Inquiry</button>
+</form>
+
+<p style="text-align:center; margin-top:20px;">
+📞 +251913517551 | +251924070706
+</p>
+
+<!-- Google Map -->
+<iframe 
+src="https://maps.google.com/maps?q=Rad%20Medical,%20Salitemheret%20Church%20Traffic%20Light,%20Addis%20Ababa&t=&z=15&ie=UTF8&iwloc=&output=embed"
+width="100%" height="300" style="border:0; margin-top:20px;">
+</iframe>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Rad Medical Technologies PLC</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/251913517551">💬</a>
+
+<script>
+let isEnglish = true;
+
+function toggleLanguage() {
+    if (isEnglish) {
+        document.getElementById("heroText").innerText = "የሕክምና መሳሪያዎች መፍትሄ";
+        document.getElementById("heroSub").innerText = "ለሆስፒታሎች እና ክሊኒኮች የታመነ አጋር";
+        document.getElementById("aboutTitle").innerText = "ስለ እኛ";
+        document.getElementById("aboutText").innerText = "Rad Medical Technologies PLC ከፍተኛ ጥራት ያላቸው የሕክምና መሳሪያዎችን ያስመጣ እና ያከፋፈላል።";
+        document.getElementById("servicesTitle").innerText = "አገልግሎቶቻችን";
+        document.getElementById("contactTitle").innerText = "የጥያቄ ቅጽ";
+        document.getElementById("submitBtn").innerText = "ላክ";
+        isEnglish = false;
+    } else {
+        document.getElementById("heroText").innerText = "Advanced Medical Equipment Solutions";
+        document.getElementById("heroSub").innerText = "Trusted partner for hospitals and clinics in Ethiopia";
+        document.getElementById("aboutTitle").innerText = "About Us";
+        document.getElementById("aboutText").innerText = "Rad Medical Technologies PLC imports and distributes high-quality medical equipment and supplies for hospitals, clinics, and home care providers.";
+        document.getElementById("servicesTitle").innerText = "Our Services";
+        document.getElementById("contactTitle").innerText = "Inquiry Form";
+        document.getElementById("submitBtn").innerText = "Send Inquiry";
+        isEnglish = true;
+    }
+}
+
+function sendWhatsApp(e) {
+    e.preventDefault();
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let message = document.getElementById("message").value;
+
+    let url = "https://wa.me/251913517551?text="
+        + "Name: " + name + "%0A"
+        + "Phone: " + phone + "%0A"
+        + "Request: " + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
